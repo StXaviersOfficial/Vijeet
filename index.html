@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Google Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf6ea;
+    --ink:#3a342c;
+    --rule: rgba(58,48,30,.10);
+    --margin-red:#c1404f;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0; padding:0;
+    background:#e7e2d4;
+    font-family:'Patrick Hand', cursive;
+    color:var(--ink);
+  }
+
+  .sheet-stack{
+    padding:14mm 0 24mm;
+  }
+
+  .page{
+    width:210mm;
+    min-height:297mm;
+    margin:0 auto 12mm;
+    position:relative;
+    background-color:var(--paper);
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0, transparent 9.4mm, var(--rule) 9.4mm, var(--rule) 9.6mm);
+    background-position: 0 30mm;
+    box-shadow:0 10px 26px rgba(40,30,10,.22), 0 2px 6px rgba(40,30,10,.12);
+    padding:30mm 18mm 20mm 26mm;
+    overflow:hidden;
+  }
+
+  .page::before{
+    content:"";
+    position:absolute; top:0; bottom:0; left:20mm; width:1.1px;
+    background:var(--margin-red); opacity:.5;
+  }
+
+  .tape{
+    position:absolute;
+    width:26mm; height:9mm;
+    opacity:.6;
+    top:-3mm;
+  }
+  .tape-left{ left:24mm; transform:rotate(-7deg); }
+  .tape-right{ right:20mm; transform:rotate(6deg); }
+
+  .page-num{
+    position:absolute;
+    bottom:9mm; left:50%;
+    transform:translateX(-50%);
+    width:9mm; height:9mm;
+    border:1.4px solid var(--ink);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px;
+    background:var(--paper);
+  }
+
+  /* ---------- COLORED PENS for key words ---------- */
+  .pen-blue{   color:#2756c4; font-weight:700; }
+  .pen-red{    color:#d6334c; font-weight:700; }
+  .pen-green{  color:#2f9e44; font-weight:700; }
+  .pen-purple{ color:#8b3fd1; font-weight:700; }
+  .pen-orange{ color:#e8631c; font-weight:700; }
+  .pen-teal{   color:#0c8599; font-weight:700; }
+  .pen-pink{   color:#d6336c; font-weight:700; }
+  .pen-brown{  color:#92581f; font-weight:700; }
+
+  /* ---------- COVER PAGE ---------- */
+  .cover-page{ padding-top:26mm; }
+
+  .eyebrow{
+    margin:0 0 2mm;
+    font-size:15px;
+    letter-spacing:.5px;
+    color:#6b6354;
+  }
+
+  .namebox{
+    display:flex; flex-direction:column; gap:1.3mm;
+    font-size:14px;
+    margin-bottom:5mm;
+    padding-bottom:3mm;
+    border-bottom:1.5px dashed #b9ae93;
+  }
+  .fillblank{ color:#2a2a2a; }
+
+  .cover-word{
+    margin:1mm 0 1mm;
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:84px;
+    line-height:1;
+    display:flex;
+    gap:2px;
+  }
+  .cover-word span{ display:inline-block; }
+
+  .cover-subtitle{
+    margin:0 0 4mm;
+    font-size:16px;
+    color:#5b5446;
+  }
+
+  .divider{
+    height:3px;
+    width:60mm;
+    background: linear-gradient(to right, var(--c), transparent);
+    margin-bottom:4mm;
+    border-radius:2px;
+  }
+
+  .page-heading{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:36px;
+    color:var(--accent);
+    margin:0 0 3mm;
+    text-decoration:underline wavy var(--accent) 3px;
+    text-underline-offset:6px;
+  }
+
+  .body-text{
+    font-size:17.5px;
+    line-height:1.5;
+    margin:0 0 4mm;
+    text-align:justify;
+  }
+
+  .fact-box{
+    border:2px dashed var(--accent);
+    border-radius:10px;
+    padding:4mm 6mm;
+    margin-top:2mm;
+    transform:rotate(-0.6deg);
+  }
+  .fact-title{
+    margin:0 0 2mm;
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:24px;
+    color:var(--accent);
+  }
+  .quick-facts{
+    margin:0; padding-left:5mm;
+    font-size:17px; line-height:1.65;
+  }
+  .quick-facts li{ margin-bottom:1mm; }
+
+  /* ---------- APP PAGES ---------- */
+  .app-header{
+    display:flex; align-items:center; gap:4mm;
+    margin-bottom:1mm;
+  }
+  .app-icon{ font-size:40px; }
+  .app-title{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:50px;
+    color:var(--accent);
+    margin:0;
+    text-decoration:underline wavy var(--accent) 3px;
+    text-underline-offset:7px;
+  }
+  .app-sub{
+    margin:0 0 4mm;
+    font-size:16px;
+    color:#6b6354;
+    font-style:italic;
+  }
+
+  .features-heading{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:26px;
+    color:var(--accent);
+    margin:5mm 0 2mm;
+  }
+  .features-list{
+    margin:0 0 5mm; padding-left:0;
+    list-style:none;
+    font-size:18px;
+    line-height:1.6;
+  }
+  .features-list li{
+    position:relative;
+    padding-left:8mm;
+    margin-bottom:2mm;
+  }
+  .features-list li::before{
+    content:"\279C";
+    position:absolute; left:0; top:0;
+    color:var(--accent);
+    font-size:14px;
+  }
+
+  .fact-line{ margin:0; font-size:17px; line-height:1.6; }
+  .fact-emoji{ margin-right:2mm; }
+
+  .doodle-star{
+    position:absolute;
+    bottom:14mm; right:18mm;
+    font-size:22px;
+    opacity:.7;
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    html,body{ background:white; }
+    .sheet-stack{ padding:0; }
+    .page{
+      box-shadow:none;
+      margin:0;
+      page-break-after:always;
+    }
+    .page:last-child{ page-break-after:auto; }
+  }
+  @page{ size:A4; margin:0; }
+</style>
+</head>
+<body>
+<div class="sheet-stack">
+
+  <section class="page cover-page">
+    <span class="tape tape-left" style="background:#8b3fd1"></span>
+    <span class="tape tape-right" style="background:#e8631c"></span>
+
+    <p class="eyebrow">A Computer Portfolio by</p>
+    <div class="namebox">
+      <span class="line">Name&#160;:&#160;<span class="fillblank">__________________________</span></span>
+      <span class="line">Class&#160;:&#160;<span class="fillblank">VIII</span> &#160;&#160;&#160; Subject&#160;:&#160;<span class="fillblank">Computer</span></span>
+      <span class="line">School&#160;:&#160;<span class="fillblank">St. Xavier&rsquo;s Jr./Sr. School</span></span>
+    </div>
+
+    <h1 class="cover-word" aria-label="Google">
+        <span style="color:#2756c4;transform:rotate(-4deg)">G</span>
+        <span style="color:#d6334c;transform:rotate(3deg)">o</span>
+        <span style="color:#c98a17;transform:rotate(-3deg)">o</span>
+        <span style="color:#2756c4;transform:rotate(2deg)">g</span>
+        <span style="color:#2f9e44;transform:rotate(-2deg)">l</span>
+        <span style="color:#d6334c;transform:rotate(4deg)">e</span>
+    </h1>
+    <p class="cover-subtitle">&mdash; the company that changed the way the world finds information &mdash;</p>
+
+    <div class="divider" style="--c:#0c8599"></div>
+
+    <h2 class="page-heading" style="--accent:#2756c4">What is Google?</h2>
+    <p class="body-text">
+      Google is one of the <span class="pen-red">largest and most well-known</span> technology companies in the entire world.
+      It was started in <span class="pen-orange">1998</span> by two PhD students at <span class="pen-green">Stanford University</span>, <span class="pen-teal">Larry Page and Sergey Brin</span>,
+      who wanted to build a search engine that could organise the huge amount of information on the
+      internet and make it easy for anyone to find. What began as a small project in a garage in
+      California has now grown into a company that touches the lives of billions of people every day,
+      from students doing homework to scientists researching cures for diseases.
+    </p>
+    <p class="body-text">
+      Today, Google is part of a bigger parent company called <span class="pen-blue">Alphabet Inc.</span>, and it is led by
+      its CEO, <span class="pen-purple">Sundar Pichai</span>. Google&rsquo;s mission has always stayed the same &mdash; &ldquo;to organise the
+      world&rsquo;s information and make it universally accessible and useful.&rdquo; To achieve this, Google has
+      built dozens of free apps and services that help us search, communicate, learn, travel, create
+      and stay entertained &mdash; and on the very next pages, we will explore the most popular ones, one
+      by one!
+    </p>
+
+    <div class="fact-box" style="--accent:#d6334c">
+      <p class="fact-title">Quick Facts</p>
+      <ul class="quick-facts">
+        <li><b>Founded&#160;:</b> 4th September 1998</li>
+        <li><b>Founders&#160;:</b> Larry Page &amp; Sergey Brin</li>
+        <li><b>Headquarters&#160;:</b> Googleplex, Mountain View, California, USA</li>
+        <li><b>Parent Company&#160;:</b> Alphabet Inc.</li>
+        <li><b>CEO&#160;:</b> Sundar Pichai</li>
+        <li><b>Famous For&#160;:</b> Search, Android, YouTube, Gmail, Maps &amp; many more!</li>
+      </ul>
+    </div>
+
+    <p class="page-num">1</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#2756c4"></span>
+    <span class="tape tape-right" style="background:#8b3fd1"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#128269;</span>
+      <h2 class="app-title" style="--accent:#2756c4">Google Search</h2>
+    </header>
+    
+    <p class="body-text">The <span class="pen-blue">world&rsquo;s most popular</span> search engine &mdash; it helps you find information, pictures, videos and answers from across the <span class="pen-green">entire internet</span> in just seconds.</p>
+
+    <h3 class="features-heading" style="--accent:#2756c4">Key Features</h3>
+    <ul class="features-list" style="--accent:#2756c4">
+              <li>Searches <span class="pen-red">billions of web pages</span> in a fraction of a second</li>
+              <li><span class="pen-purple">Voice Search</span> and <span class="pen-teal">Google Lens</span> let you search by talking or by photo</li>
+              <li>Smart <span class="pen-orange">auto-complete</span> and spelling suggestions as you type</li>
+              <li>Results are <span class="pen-pink">personalised</span> using your location and language</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#2756c4">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Google handles billions of searches every single day &mdash; more than any other search engine on Earth!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#2756c4">&#10022;</span>
+    <p class="page-num">2</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#d6334c"></span>
+    <span class="tape tape-right" style="background:#e8631c"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#9993;</span>
+      <h2 class="app-title" style="--accent:#d6334c">Gmail</h2>
+    </header>
+    
+    <p class="body-text">A <span class="pen-blue">free, secure</span> email service that lets you send, receive and organise messages, with powerful protection against <span class="pen-red">spam and viruses</span>.</p>
+
+    <h3 class="features-heading" style="--accent:#d6334c">Key Features</h3>
+    <ul class="features-list" style="--accent:#d6334c">
+              <li><span class="pen-green">15 GB</span> of free storage shared across Google services</li>
+              <li><span class="pen-purple">Smart Compose</span> &amp; <span class="pen-purple">Smart Reply</span> suggest replies for you</li>
+              <li>Powerful <span class="pen-red">spam filters</span> keep unwanted mail out of your inbox</li>
+              <li>Built-in <span class="pen-pink">Google Meet</span> and <span class="pen-teal">Chat</span> for quick conversations</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#d6334c">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Gmail is used by well over a billion people all around the world!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#d6334c">&#10022;</span>
+    <p class="page-num">3</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#2f9e44"></span>
+    <span class="tape tape-right" style="background:#0c8599"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#127760;</span>
+      <h2 class="app-title" style="--accent:#2f9e44">Google Chrome</h2>
+    </header>
+    
+    <p class="body-text">A <span class="pen-orange">fast, free</span> web browser that lets you surf the internet smoothly, with your bookmarks and passwords <span class="pen-green">synced</span> across every device you own.</p>
+
+    <h3 class="features-heading" style="--accent:#2f9e44">Key Features</h3>
+    <ul class="features-list" style="--accent:#2f9e44">
+              <li>Syncs <span class="pen-blue">bookmarks, passwords</span> &amp; tabs across all your devices</li>
+              <li>Built-in <span class="pen-red">password manager</span> and <span class="pen-teal">Safe Browsing</span> protection</li>
+              <li>Thousands of <span class="pen-purple">extensions</span> to customise how you browse</li>
+              <li><span class="pen-pink">Incognito mode</span> for private, history-free browsing</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#2f9e44">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Chrome is the most widely used web browser in the entire world!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#2f9e44">&#10022;</span>
+    <p class="page-num">4</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#8b3fd1"></span>
+    <span class="tape tape-right" style="background:#d6336c"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#128506;</span>
+      <h2 class="app-title" style="--accent:#8b3fd1">Google Maps</h2>
+    </header>
+    
+    <p class="body-text">A navigation app that gives you maps, <span class="pen-teal">live traffic updates</span> and <span class="pen-red">turn-by-turn directions</span> to almost anywhere on the planet.</p>
+
+    <h3 class="features-heading" style="--accent:#8b3fd1">Key Features</h3>
+    <ul class="features-list" style="--accent:#8b3fd1">
+              <li><span class="pen-teal">Live traffic</span> updates and the fastest route to your destination</li>
+              <li><span class="pen-purple">Street View</span> lets you explore a place before you even visit</li>
+              <li>Find nearby restaurants, shops and petrol pumps <span class="pen-orange">instantly</span></li>
+              <li><span class="pen-green">Offline maps</span> so you can navigate without using the internet</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#8b3fd1">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Google Maps has mapped streets and places in more than 220 countries!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#8b3fd1">&#10022;</span>
+    <p class="page-num">5</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#e8631c"></span>
+    <span class="tape tape-right" style="background:#92581f"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#9654;</span>
+      <h2 class="app-title" style="--accent:#e8631c">YouTube</h2>
+    </header>
+    
+    <p class="body-text">The world&rsquo;s <span class="pen-red">biggest video-sharing platform</span>, where anyone can watch, upload and share videos on absolutely <span class="pen-orange">any topic</span> imaginable.</p>
+
+    <h3 class="features-heading" style="--accent:#e8631c">Key Features</h3>
+    <ul class="features-list" style="--accent:#e8631c">
+              <li><span class="pen-blue">Millions of free videos</span> &mdash; music, tutorials, vlogs and more</li>
+              <li><span class="pen-red">YouTube Shorts</span> for quick, fun, bite-sized videos</li>
+              <li><span class="pen-teal">Subscriptions</span> and recommendations tailored just for you</li>
+              <li><span class="pen-pink">Live streaming</span> for events, gaming and premieres</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#e8631c">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Hundreds of hours of brand-new video are uploaded to YouTube every single minute!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#e8631c">&#10022;</span>
+    <p class="page-num">6</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#0c8599"></span>
+    <span class="tape tape-right" style="background:#2756c4"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#9729;</span>
+      <h2 class="app-title" style="--accent:#0c8599">Google Drive</h2>
+    </header>
+    
+    <p class="body-text">A <span class="pen-green">cloud storage</span> service that lets you store, share and open your files from <span class="pen-teal">any device</span>, anywhere you go.</p>
+
+    <h3 class="features-heading" style="--accent:#0c8599">Key Features</h3>
+    <ul class="features-list" style="--accent:#0c8599">
+              <li><span class="pen-purple">15 GB</span> of free cloud storage for all your files</li>
+              <li>Share files and folders with anyone in <span class="pen-red">just one tap</span></li>
+              <li><span class="pen-pink">Automatic backup</span> keeps your work safe forever</li>
+              <li>Works hand-in-hand with <span class="pen-blue">Docs, Sheets and Slides</span></li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#0c8599">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Drive safely stores files for hundreds of millions of people every single day!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#0c8599">&#10022;</span>
+    <p class="page-num">7</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#d6336c"></span>
+    <span class="tape tape-right" style="background:#d6334c"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#128221;&#128202;&#128249;</span>
+      <h2 class="app-title" style="--accent:#d6336c">Google Workspace</h2>
+    </header>
+    <p class="app-sub">Docs &middot; Sheets &middot; Slides</p>
+    <p class="body-text">A <span class="pen-orange">free suite</span> of online office tools that lets you write documents, build spreadsheets and design presentations &mdash; and edit them together with friends in <span class="pen-green">real time</span>.</p>
+
+    <h3 class="features-heading" style="--accent:#d6336c">Key Features</h3>
+    <ul class="features-list" style="--accent:#d6336c">
+              <li><b><span class="pen-blue">Docs</span>:</b> real-time collaborative writing with auto-save to Drive</li>
+              <li><b><span class="pen-teal">Sheets</span>:</b> powerful formulas, functions and colourful charts</li>
+              <li><b><span class="pen-red">Slides</span>:</b> ready-made themes, animations and a presenter view</li>
+              <li>Everyone can edit the <span class="pen-purple">very same file</span> at the very same time!</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#d6336c">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Schools and offices everywhere use Workspace because it is completely free to use!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#d6336c">&#10022;</span>
+    <p class="page-num">8</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#92581f"></span>
+    <span class="tape tape-right" style="background:#2f9e44"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#128247;</span>
+      <h2 class="app-title" style="--accent:#92581f">Google Photos</h2>
+    </header>
+    
+    <p class="body-text">A photo and video storage app that <span class="pen-pink">automatically backs up</span>, organises and even <span class="pen-red">enhances</span> your favourite memories.</p>
+
+    <h3 class="features-heading" style="--accent:#92581f">Key Features</h3>
+    <ul class="features-list" style="--accent:#92581f">
+              <li><span class="pen-pink">Automatic backup</span> so your photos are never lost again</li>
+              <li><span class="pen-blue">Smart search</span> finds photos by people, places or things</li>
+              <li>Auto-created albums, collages and &ldquo;<span class="pen-purple">memories</span>&rdquo;</li>
+              <li>Simple built-in <span class="pen-teal">editing tools</span> to fix up any picture</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#92581f">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Google Photos safely stores and organises billions of photos and videos!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#92581f">&#10022;</span>
+    <p class="page-num">9</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#2756c4"></span>
+    <span class="tape tape-right" style="background:#8b3fd1"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#127760;</span>
+      <h2 class="app-title" style="--accent:#2756c4">Google Translate</h2>
+    </header>
+    
+    <p class="body-text">A translation tool that <span class="pen-orange">instantly converts</span> text, speech, images and whole websites between <span class="pen-green">dozens and dozens of languages</span>.</p>
+
+    <h3 class="features-heading" style="--accent:#2756c4">Key Features</h3>
+    <ul class="features-list" style="--accent:#2756c4">
+              <li>Point your camera at a sign for <span class="pen-teal">instant live translation</span></li>
+              <li><span class="pen-purple">Conversation mode</span> translates two people talking, both ways</li>
+              <li>Downloadable <span class="pen-red">offline packs</span> are perfect for travelling</li>
+              <li>Accepts <span class="pen-blue">typing, handwriting and voice</span> as input</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#2756c4">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Google Translate can understand and translate over 100 different languages!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#2756c4">&#10022;</span>
+    <p class="page-num">10</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#d6334c"></span>
+    <span class="tape tape-right" style="background:#e8631c"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#127909;</span>
+      <h2 class="app-title" style="--accent:#d6334c">Google Meet</h2>
+    </header>
+    
+    <p class="body-text">A video-calling app used every day for <span class="pen-pink">online classes</span>, meetings and catch-ups, with <span class="pen-green">clear audio and video</span>.</p>
+
+    <h3 class="features-heading" style="--accent:#d6334c">Key Features</h3>
+    <ul class="features-list" style="--accent:#d6334c">
+              <li>Smooth <span class="pen-teal">HD video calls</span> with many participants at once</li>
+              <li><span class="pen-purple">Screen sharing</span> &mdash; perfect for lessons and presentations</li>
+              <li><span class="pen-red">Live captions</span> appear automatically as people speak</li>
+              <li>Built-in chat and fun <span class="pen-orange">virtual backgrounds</span></li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#d6334c">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Google Meet became an everyday word for students during online classes!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#d6334c">&#10022;</span>
+    <p class="page-num">11</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#2f9e44"></span>
+    <span class="tape tape-right" style="background:#0c8599"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#128197;</span>
+      <h2 class="app-title" style="--accent:#2f9e44">Google Calendar</h2>
+    </header>
+    
+    <p class="body-text">A scheduling app that helps you plan events, set <span class="pen-teal">reminders</span> and manage your time without forgetting a single thing.</p>
+
+    <h3 class="features-heading" style="--accent:#2f9e44">Key Features</h3>
+    <ul class="features-list" style="--accent:#2f9e44">
+              <li><span class="pen-purple">Colour-code</span> different events across multiple calendars</li>
+              <li>Smart <span class="pen-teal">reminders</span> and notifications before every event</li>
+              <li>Share events and invite friends in <span class="pen-red">a few taps</span></li>
+              <li>Connects directly with <span class="pen-blue">Gmail and Google Meet</span></li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#2f9e44">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> You can set a repeating reminder for homework every single day of the week!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#2f9e44">&#10022;</span>
+    <p class="page-num">12</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#8b3fd1"></span>
+    <span class="tape tape-right" style="background:#d6336c"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#127918;</span>
+      <h2 class="app-title" style="--accent:#8b3fd1">Google Play Store</h2>
+    </header>
+    
+    <p class="body-text">The <span class="pen-green">official app marketplace</span> for Android, where you can download apps, games, movies and books.</p>
+
+    <h3 class="features-heading" style="--accent:#8b3fd1">Key Features</h3>
+    <ul class="features-list" style="--accent:#8b3fd1">
+              <li><span class="pen-blue">Millions of free and paid apps</span> and games to explore</li>
+              <li>Apps update themselves <span class="pen-pink">automatically</span> to stay secure</li>
+              <li><span class="pen-orange">Ratings and reviews</span> help you pick the best apps</li>
+              <li><span class="pen-red">Parental controls</span> keep downloads safe for everyone</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#8b3fd1">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> The Play Store is the home of apps for billions of Android devices worldwide!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#8b3fd1">&#10022;</span>
+    <p class="page-num">13</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#e8631c"></span>
+    <span class="tape tape-right" style="background:#92581f"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#127891;</span>
+      <h2 class="app-title" style="--accent:#e8631c">Google Classroom</h2>
+    </header>
+    
+    <p class="body-text">A <span class="pen-teal">free learning platform</span> that helps teachers and students organise assignments, classwork and grades, all in one place.</p>
+
+    <h3 class="features-heading" style="--accent:#e8631c">Key Features</h3>
+    <ul class="features-list" style="--accent:#e8631c">
+              <li>Teachers create and hand out <span class="pen-purple">assignments</span> in seconds</li>
+              <li>Submit, track and grade classwork <span class="pen-blue">entirely online</span></li>
+              <li>A <span class="pen-red">class stream</span> keeps everyone updated with announcements</li>
+              <li>Connects neatly with <span class="pen-pink">Docs, Slides and Forms</span></li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#e8631c">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Classroom is used by schools and colleges all over the world, including for projects just like this one!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#e8631c">&#10022;</span>
+    <p class="page-num">14</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#0c8599"></span>
+    <span class="tape tape-right" style="background:#2756c4"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#128269;&#128247;</span>
+      <h2 class="app-title" style="--accent:#0c8599">Google Lens</h2>
+    </header>
+    
+    <p class="body-text">A clever <span class="pen-red">visual search tool</span> &mdash; point your camera at almost anything and Lens will tell you what it&rsquo;s looking at.</p>
+
+    <h3 class="features-heading" style="--accent:#0c8599">Key Features</h3>
+    <ul class="features-list" style="--accent:#0c8599">
+              <li>Identify <span class="pen-teal">plants, animals and landmarks</span> just by looking</li>
+              <li>Scan a tricky <span class="pen-purple">maths problem</span> to see how it&rsquo;s solved</li>
+              <li><span class="pen-blue">Translate text</span> instantly using your camera</li>
+              <li>Search for a product just by <span class="pen-orange">snapping its photo</span></li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#0c8599">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Lens can even copy printed text straight out of a photograph!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#0c8599">&#10022;</span>
+    <p class="page-num">15</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#d6336c"></span>
+    <span class="tape tape-right" style="background:#d6334c"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#128179;</span>
+      <h2 class="app-title" style="--accent:#d6336c">Google Pay</h2>
+    </header>
+    
+    <p class="body-text">A digital payments app that lets people pay bills, send money and shop <span class="pen-green">quickly and securely</span>, right from their phone.</p>
+
+    <h3 class="features-heading" style="--accent:#d6336c">Key Features</h3>
+    <ul class="features-list" style="--accent:#d6336c">
+              <li>Fast <span class="pen-blue">bank transfers</span> and bill payments in a few taps</li>
+              <li><span class="pen-pink">Secure tap-to-pay</span> at shops and stores</li>
+              <li>A clear <span class="pen-purple">history</span> of all your spending in one place</li>
+              <li><span class="pen-red">Rewards and cashback</span> offers on many transactions</li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#d6336c">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> Millions of people use Google Pay every single day for safe, speedy payments!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#d6336c">&#10022;</span>
+    <p class="page-num">16</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#92581f"></span>
+    <span class="tape tape-right" style="background:#2f9e44"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#128221;</span>
+      <h2 class="app-title" style="--accent:#92581f">Google Keep</h2>
+    </header>
+    
+    <p class="body-text">A simple <span class="pen-orange">note-taking app</span> for jotting down quick notes, checklists and reminders that <span class="pen-green">sync across every device</span>.</p>
+
+    <h3 class="features-heading" style="--accent:#92581f">Key Features</h3>
+    <ul class="features-list" style="--accent:#92581f">
+              <li><span class="pen-teal">Colour-coded</span> sticky notes to stay perfectly organised</li>
+              <li><span class="pen-blue">Voice notes</span> are automatically typed out for you</li>
+              <li>Checklists are perfect for <span class="pen-purple">homework</span> and to-do lists</li>
+              <li>Set reminders by <span class="pen-red">time or location</span></li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#92581f">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> A note you make on your phone appears instantly on every device you own!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#92581f">&#10022;</span>
+    <p class="page-num">17</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#2756c4"></span>
+    <span class="tape tape-right" style="background:#8b3fd1"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#10024;</span>
+      <h2 class="app-title" style="--accent:#2756c4">Gemini</h2>
+    </header>
+    
+    <p class="body-text">Google&rsquo;s <span class="pen-pink">AI assistant</span> &mdash; it can chat, answer tricky questions, help write things and lend a hand with everyday tasks using <span class="pen-green">artificial intelligence</span>.</p>
+
+    <h3 class="features-heading" style="--accent:#2756c4">Key Features</h3>
+    <ul class="features-list" style="--accent:#2756c4">
+              <li>Explains topics and answers questions in <span class="pen-blue">clear detail</span></li>
+              <li>Helps draft <span class="pen-teal">essays, emails and creative writing</span></li>
+              <li>Understands <span class="pen-purple">text, pictures and voice</span> all together</li>
+              <li>Built right into <span class="pen-red">Gmail, Docs, Search and Android</span></li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#2756c4">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> The Gemini app is now used by hundreds of millions of people every single month!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#2756c4">&#10022;</span>
+    <p class="page-num">18</p>
+  </section>
+
+
+  <section class="page app-page">
+    <span class="tape tape-left" style="background:#d6334c"></span>
+    <span class="tape tape-right" style="background:#e8631c"></span>
+
+    <header class="app-header">
+      <span class="app-icon">&#129302;</span>
+      <h2 class="app-title" style="--accent:#d6334c">Android</h2>
+    </header>
+    
+    <p class="body-text">The world&rsquo;s <span class="pen-red">most widely used</span> mobile operating system, running on billions of smartphones, tablets and even watches.</p>
+
+    <h3 class="features-heading" style="--accent:#d6334c">Key Features</h3>
+    <ul class="features-list" style="--accent:#d6334c">
+              <li><span class="pen-orange">Open and highly customisable</span> &mdash; make your phone truly yours</li>
+              <li>A massive <span class="pen-green">app ecosystem</span> through the Google Play Store</li>
+              <li>Regular updates keep phones <span class="pen-pink">secure and feature-rich</span></li>
+              <li>Runs on <span class="pen-blue">phones, tablets, TVs, watches and even cars</span></li>
+    </ul>
+
+    <div class="fact-box" style="--accent:#d6334c">
+      <p class="fact-line"><span class="fact-emoji">&#128161;</span><b>Fun Fact&#160;:</b> More smartphones around the globe run on Android than on any other operating system!</p>
+    </div>
+
+    <span class="doodle-star" style="color:#d6334c">&#10022;</span>
+    <p class="page-num">19</p>
+  </section>
+
+</div>
+</body>
+</html>
+
